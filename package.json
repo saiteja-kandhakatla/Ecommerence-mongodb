@@ -1,0 +1,16 @@
+{
+  "name": "smart-ecommerce-product-catalog",
+  "version": "1.0.0",
+  "description": "MongoDB smart e-commerce product catalog with flexible product attributes, reviews, orders, and analytics.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}

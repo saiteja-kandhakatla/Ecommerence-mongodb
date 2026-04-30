@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smart E-Commerce Catalog</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MongoDB Project</p>
+        <h1>Smart E-Commerce Product Catalog</h1>
+      </div>
+      <div class="status-pill" id="dbStatus">Checking database...</div>
+    </header>
+
+    <main>
+      <section class="toolbar" aria-label="Catalog controls">
+        <div class="field search-field">
+          <label for="search">Search</label>
+          <input id="search" type="search" placeholder="phone, shoes, Orbit">
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="createdAt">Date added</option>
+            <option value="price">Price</option>
+            <option value="stock">Stock</option>
+            <option value="name">Name A-Z</option>
+            <option value="category">Category A-Z</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="direction">Order</label>
+          <select id="direction">
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+          </select>
+        </div>
+        <div class="field small-field">
+          <label for="limit">Limit</label>
+          <input id="limit" type="number" min="1" max="50" value="20">
+        </div>
+        <label class="check-control">
+          <input id="missingWarranty" type="checkbox">
+          <span>NULL / missing warranty</span>
+        </label>
+        <button id="seedBtn" class="secondary-btn" type="button">Seed DB</button>
+      </section>
+
+      <section class="metrics" id="metrics" aria-label="Database metrics"></section>
+
+      <section class="workspace">
+        <div class="panel catalog-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Products</h2>
+              <p id="productCount">0 products</p>
+            </div>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+
+        <aside class="panel editor-panel">
+          <div class="tabs" role="tablist" aria-label="Editor tabs">
+            <button class="tab is-active" data-tab="product" type="button">Product</button>
+            <button class="tab" data-tab="sell" type="button">Sell</button>
+            <button class="tab" data-tab="review" type="button">Review</button>
+            <button class="tab" data-tab="analytics" type="button">Analytics</button>
+          </div>
+
+          <form id="productForm" class="tab-panel is-active">
+            <input type="hidden" id="productId">
+            <div class="form-grid">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" required placeholder="Nova X5 5G">
+              </div>
+              <div class="field">
+                <label for="brand">Brand</label>
+                <input id="brand" placeholder="Orbit">
+              </div>
+              <div class="field">
+                <label for="productCategory">Category</label>
+                <input id="productCategory" required placeholder="phone">
+              </div>
+              <div class="field">
+                <label for="price">Price</label>
+                <input id="price" required type="number" min="0" step="1">
+              </div>
+              <div class="field">
+                <label for="stock">Stock</label>
+                <input id="stock" required type="number" min="0" step="1">
+              </div>
+              <div class="field">
+                <label for="warrantyMonths">Warranty</label>
+                <input id="warrantyMonths" type="number" min="0" placeholder="empty = null">
+              </div>
+            </div>
+            <div class="field">
+              <label for="attributes">Flexible attributes JSON</label>
+              <textarea id="attributes" rows="9" spellcheck="false">{
+  "ram": "8 GB",
+  "battery": "5000 mAh"
+}</textarea>
+            </div>
+            <div class="actions">
+              <button class="primary-btn" type="submit">Save Product</button>
+              <button id="resetForm" class="secondary-btn" type="button">New</button>
+              <button id="deleteProduct" class="danger-btn" type="button" disabled>Delete</button>
+            </div>
+          </form>
+
+          <form id="sellForm" class="tab-panel">
+            <p class="hint" id="selectedSellHint">Select a product to sell it.</p>
+            <div class="field">
+              <label for="sellQuantity">Quantity</label>
+              <input id="sellQuantity" type="number" min="1" step="1" value="1">
+            </div>
+            <button class="primary-btn" type="submit">Create Order / Sell</button>
+          </form>
+
+          <form id="reviewForm" class="tab-panel">
+            <p class="hint" id="selectedProductHint">Select a product to add a review.</p>
+            <div class="field">
+              <label for="reviewUser">User name</label>
+              <input id="reviewUser" placeholder="Ananya">
+            </div>
+            <div class="field">
+              <label for="rating">Rating</label>
+              <input id="rating" type="number" min="1" max="5" value="5">
+            </div>
+            <div class="field">
+              <label for="comment">Comment</label>
+              <textarea id="comment" rows="4" placeholder="Fast phone and strong battery."></textarea>
+            </div>
+            <button class="primary-btn" type="submit">Add Review</button>
+          </form>
+
+          <div id="analyticsPanel" class="tab-panel analytics-panel">
+            <h3>Aggregation Results</h3>
+            <div id="analytics"></div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
